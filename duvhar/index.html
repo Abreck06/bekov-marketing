@@ -1027,6 +1027,8 @@ var CONFIG = {
   //   "ticket"   — на «Купи билет» (ticketUrl), в Instagram при этом показывается бордовая плашка.
   // Чтобы вернуть «Купи билет», поменяйте "whatsapp" на "ticket" — больше ничего трогать не нужно.
   buyMode: "whatsapp",
+  // Временно «Купи билет» до этого момента (потом сайт сам вернётся к buyMode). Пусто — выключено.
+  ticketUntil: "2026-12-10T07:00:00+03:00",
   whatsapp: "79627700707",  // номер организатора без «+» (06.12.2026 пробовали менеджера 79886610606 — вернули)
   whatsappText: "Здравствуйте! Хочу купить билет на DUVHAR BUSINESS FORUM 12 декабря.",
   // Ссылка на продажу билетов («Купи билет»). Пока пусто — кнопки ведут к блоку тарифов.
@@ -1061,7 +1063,8 @@ var CONFIG = {
   document.documentElement.classList.add("js");
 
   /* --- Ссылки на покупку и контакты --- */
-  var BUY_WA = CONFIG.buyMode === "whatsapp" && !!CONFIG.whatsapp;
+  var TEMP_TICKET = !!CONFIG.ticketUntil && Date.now() < new Date(CONFIG.ticketUntil).getTime();
+  var BUY_WA = !TEMP_TICKET && CONFIG.buyMode === "whatsapp" && !!CONFIG.whatsapp;
   document.documentElement.classList.add(BUY_WA ? "buy-whatsapp" : "buy-ticket");
   // tariff — необязательно: «Premium · мужской сектор, 4 900 ₽» дописывается в сообщение WhatsApp
   var buyUrl = function (tariff) {
